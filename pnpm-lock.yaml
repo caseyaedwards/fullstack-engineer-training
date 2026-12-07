@@ -189,14 +189,11 @@ importers:
         specifier: ^0.43.2
         version: 0.43.2(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(supports-color@10.2.2)
       '@caseyaedwards/starlight-theme':
-        specifier: file:/Users/casey/.claude-work/worktrees/library/starlight-theme-package/starlight-theme
-        version: file:../../library/starlight-theme-package/starlight-theme(@astrojs/starlight@0.43.2(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(playwright@1.64.0)(supports-color@10.2.2)
+        specifier: github:caseyaedwards/library#2bc2ca12d6b374d334eedec2723899d6aafa2ceb&path:/starlight-theme
+        version: git+https://github.com/caseyaedwards/library.git#2bc2ca12d6b374d334eedec2723899d6aafa2ceb&path:/starlight-theme(@astrojs/starlight@0.43.2(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(playwright@1.64.0)(supports-color@10.2.2)
       astro:
         specifier: ^7.4.13
         version: 7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1)
-    dependenciesMeta:
-      '@caseyaedwards/starlight-theme':
-        injected: true
     devDependencies:
       '@playwright/test':
         specifier: ^1.64.0
@@ -471,8 +468,9 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@caseyaedwards/starlight-theme@file:../../library/starlight-theme-package/starlight-theme':
-    resolution: {directory: ../../library/starlight-theme-package/starlight-theme, type: directory}
+  '@caseyaedwards/starlight-theme@git+https://github.com/caseyaedwards/library.git#2bc2ca12d6b374d334eedec2723899d6aafa2ceb&path:/starlight-theme':
+    resolution: {commit: 2bc2ca12d6b374d334eedec2723899d6aafa2ceb, path: /starlight-theme, repo: https://github.com/caseyaedwards/library.git, type: git}
+    version: 0.0.1
     hasBin: true
     peerDependencies:
       '@astrojs/starlight': ^0.43
@@ -2897,7 +2895,7 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
-  '@caseyaedwards/starlight-theme@file:../../library/starlight-theme-package/starlight-theme(@astrojs/starlight@0.43.2(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(playwright@1.64.0)(supports-color@10.2.2)':
+  '@caseyaedwards/starlight-theme@git+https://github.com/caseyaedwards/library.git#2bc2ca12d6b374d334eedec2723899d6aafa2ceb&path:/starlight-theme(@astrojs/starlight@0.43.2(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(playwright@1.64.0)(supports-color@10.2.2)':
     dependencies:
       '@astrojs/markdown-satteri': 0.4.10
       '@astrojs/starlight': 0.43.2(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.14(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(yaml@2.9.1))(supports-color@10.2.2)

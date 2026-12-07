@@ -16,16 +16,11 @@
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.13",
-    "@caseyaedwards/starlight-theme": "file:/Users/casey/.claude-work/worktrees/library/starlight-theme-package/starlight-theme"
+    "@caseyaedwards/starlight-theme": "github:caseyaedwards/library#2bc2ca12d6b374d334eedec2723899d6aafa2ceb&path:/starlight-theme"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.0",
     "playwright": "^1.64.0"
   },
-  "packageManager": "pnpm@12.23.0",
-  "dependenciesMeta": {
-    "@caseyaedwards/starlight-theme": {
-      "injected": true
-    }
-  }
+  "packageManager": "pnpm@12.23.0"
 }
