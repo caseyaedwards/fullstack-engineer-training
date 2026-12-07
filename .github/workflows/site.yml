@@ -43,13 +43,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            examples/web/package-lock.json
+          node-version-file: .node-version
+          cache: pnpm
 
       - uses: actions/setup-go@v5
         with:
@@ -78,7 +77,7 @@ jobs:
           sudo cp d2-extract/bin/d2 /usr/local/bin/d2
           d2 --version
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
 
       # The Week 17 backup tests encrypt with age and upload with rclone.
       # They find initdb in /usr/lib/postgresql/16/bin, where the runner
@@ -113,12 +112,13 @@ jobs:
           npm ci
           npm test
 
-      - run: npm run test:unit
-      - run: npm run build
-      - run: npm run test:build
+      - run: pnpm test:unit
+      - run: pnpm build
+      - run: pnpm test:build
+      - run: pnpm test:contrast
 
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: pnpm test:e2e
 
       # The Week 10 status page: Playwright against the Vite dev server.
       # Both lock files hold @playwright/test 1.64.0, which shares

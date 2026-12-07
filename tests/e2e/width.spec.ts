@@ -32,14 +32,14 @@ test.describe('desktop', () => {
     await page.goto(PAGE);
     await pick(page, 'wide');
     await expect(page.locator('html')).toHaveAttribute('data-width', 'wide');
-    expect(await page.evaluate(() => localStorage.getItem('fsp-width'))).toBe('wide');
+    expect(await page.evaluate(() => localStorage.getItem('docs-width'))).toBe('wide');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-width', 'wide');
     await expect(page.getByLabel('Page width').first()).toHaveValue('wide');
   });
 
   test('an unknown stored value means Medium', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('fsp-width', 'huge'));
+    await page.addInitScript(() => localStorage.setItem('docs-width', 'huge'));
     await page.goto(PAGE);
     await expect(page.getByLabel('Page width').first()).toHaveValue('medium');
     const w = await column(page);

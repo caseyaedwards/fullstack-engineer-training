@@ -10,16 +10,22 @@
     "astro": "astro",
     "test:build": "node --test --test-concurrency=1 \"tests/build/*.test.mjs\"",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:contrast": "starlight-theme-contrast --dist dist --base ${BASE_PATH:-/} --optional 'Mermaid label' --optional KaTeX --optional 'timeline complete mark' --roles tests/contrast-roles.mjs --page '' --page weeks/04-networking/ --page dev/diagrams/"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.42.6",
-    "astro": "^7.3.8",
-    "hast-util-from-html": "^2.0.3",
-    "hast-util-to-html": "^9.0.5",
-    "starlight-links-validator": "^0.27.0"
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.13",
+    "@caseyaedwards/starlight-theme": "file:/Users/casey/.claude-work/worktrees/library/starlight-theme-package/starlight-theme"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.0"
+    "@playwright/test": "^1.64.0",
+    "playwright": "^1.64.0"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "dependenciesMeta": {
+    "@caseyaedwards/starlight-theme": {
+      "injected": true
+    }
   }
 }

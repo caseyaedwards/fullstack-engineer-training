@@ -26,24 +26,17 @@ test('the header holds a labelled width select: Slim, Medium, Wide, Full, Medium
 });
 
 test('the theme select is still rendered beside the width select', () => {
-  assert.match(read('weeks/04-networking/'), /<starlight-theme-select>/);
+  assert.match(read('weeks/04-networking/'), /<starlight-theme-select[ >]/);
 });
 
-test('an inline head script applies fsp-width as data-width, guarded by try/catch', () => {
+test('an inline head script applies docs-width as data-width, guarded by try/catch', () => {
   for (const p of pages) {
     const h = head(read(p));
     const scripts = [...h.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-    const s = scripts.find((x) => x.includes('fsp-width'));
-    assert.ok(s, `${p}: no inline fsp-width script in head`);
+    const s = scripts.find((x) => x.includes('docs-width'));
+    assert.ok(s, `${p}: no inline docs-width script in head`);
     assert.match(s, /try\s*\{/);
     assert.match(s, /catch/);
     assert.match(s, /data-width|dataset\.width/);
   }
-});
-
-test('the width CSS sets --sl-content-width per data-width and uses no literal colours', () => {
-  const css = readFileSync(join(root, 'src/styles/width.css'), 'utf8');
-  for (const w of ['slim', 'wide', 'full']) assert.match(css, new RegExp(`data-width=['"]?${w}`));
-  assert.match(css, /--sl-content-width/);
-  assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/);
 });

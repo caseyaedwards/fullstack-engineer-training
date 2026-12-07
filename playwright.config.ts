@@ -15,7 +15,7 @@ export default defineConfig({
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
   webServer: {
-    command: `npm run preview -- --ignore-lock --port ${port}`,
+    command: `pnpm preview --ignore-lock --port ${port}`,
     url: `http://localhost:${port}${base}`,
     reuseExistingServer: false,
     timeout: 60_000,

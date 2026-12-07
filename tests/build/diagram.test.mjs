@@ -52,7 +52,7 @@ test('an unknown step key fails the build and names the key', { timeout: 300_000
     `---
 title: Bad diagram
 ---
-import Diagram from '../../../components/Diagram.astro';
+import Diagram from '@caseyaedwards/starlight-theme/components/Diagram.astro';
 
 <Diagram id="bad" title="Bad" code={\`a -> b\`} steps={[{ hl: ['nope'], caption: 'x' }]} />
 `,

@@ -28,7 +28,7 @@ function buildWith(name, props) {
       `---
 title: CodeFrom fixture
 ---
-import CodeFrom from '../../../components/CodeFrom.astro';
+import CodeFrom from '@caseyaedwards/starlight-theme/components/CodeFrom.astro';
 
 <CodeFrom ${props} lang="go" />
 `,
