@@ -17,16 +17,26 @@ jobs:
   links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
+      # The theme comes from caseyaedwards/library by git, so the install needs a
+      # token that can read it. The three GIT_CONFIG_* variables scope the token
+      # to this step and keep it out of .git/config and the lockfile.
+      - name: Install dependencies
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: url.https://x-access-token:${{ secrets.DOCS_REPOS_TOKEN }}@github.com/.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/
+        run: pnpm install --frozen-lockfile
 
       # Fails on 404, 410 and unreachable hosts. 401, 403, 429 and other 5xx
       # answers are warnings: bot protection returns them for live pages.
